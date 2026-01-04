@@ -1,187 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHOOP KAMATCHO | ARCHIVE</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #0f0f0f;
-            --card-bg: #1a1a1a;
-            --accent: #d4a373; /* Muted Gold/Tan */
-            --text: #ffffff;
-            --text-dim: #a0a0a0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shoop Kamatcho — Luxury Thrift</title>
 
-        html { scroll-behavior: smooth; }
-        body { 
-            background-color: var(--bg); 
-            color: var(--text); 
-            font-family: 'Inter', sans-serif; 
-            margin: 0; 
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-        /* Hero Section */
-        header {
-            height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
-                        url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80');
-            background-size: cover;
-            background-position: center;
-        }
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --card: #141414;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --accent: #c9a24d;
+    }
 
-        h1 { 
-            font-family: 'Syncopate', sans-serif; 
-            font-size: clamp(2rem, 8vw, 5rem); 
-            margin: 0; 
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
 
-        .tagline { color: var(--accent); font-weight: 300; margin-top: 10px; font-size: 0.8rem; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+    }
 
-        /* Minimal Nav */
-        nav {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            padding: 20px;
-            background: rgba(15, 15, 15, 0.9);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid #333;
-        }
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      border-bottom: 1px solid #1f1f1f;
+    }
 
-        nav a { 
-            text-decoration: none; 
-            color: var(--text); 
-            font-size: 0.7rem; 
-            font-weight: 600;
-            transition: 0.3s;
-        }
+    nav h1 {
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
 
-        nav a:hover { color: var(--accent); }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
 
-        /* Grid */
-        section { padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
-        h2 { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; margin-bottom: 40px; text-align: center; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
 
-        .product-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-            gap: 40px; 
-        }
+    nav a:hover {
+      color: var(--accent);
+    }
 
-        .product {
-            background: var(--card-bg);
-            border-radius: 0px;
-            overflow: hidden;
-            transition: 0.4s;
-            position: relative;
-        }
+    /* HERO */
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(to bottom, #0b0b0b, #111);
+    }
 
-        .product:hover { transform: scale(1.02); }
+    .hero h2 {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
 
-        .product img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-            filter: grayscale(20%);
-        }
+    .hero p {
+      margin-top: 20px;
+      color: var(--muted);
+      max-width: 600px;
+    }
 
-        .product-info { padding: 20px; text-align: left; }
-        .product-info h3 { font-size: 0.9rem; margin: 0; font-weight: 600; }
-        .product-info p { color: var(--accent); font-size: 0.8rem; margin: 5px 0 15px 0; }
+    .hero button {
+      margin-top: 40px;
+      padding: 15px 40px;
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
 
-        /* Aesthetic Button */
-        .buy-btn {
-            background: transparent;
-            color: white;
-            border: 1px solid white;
-            padding: 10px 20px;
-            width: 100%;
-            cursor: pointer;
-            font-family: 'Inter', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
+    .hero button:hover {
+      background: var(--accent);
+      color: #000;
+    }
 
-        .buy-btn:hover { background: white; color: black; }
+    /* PRODUCTS */
+    .products {
+      padding: 80px 60px;
+    }
 
-        /* Footer */
-        footer {
-            padding: 100px 20px;
-            text-align: center;
-            border-top: 1px solid #333;
-            color: var(--text-dim);
-            font-size: 0.6rem;
-        }
-    </style>
+    .products h3 {
+      text-align: center;
+      margin-bottom: 60px;
+      letter-spacing: 3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .card h4 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .card span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid #1f1f1f;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media(max-width: 768px) {
+      nav {
+        padding: 20px;
+      }
+
+      .hero h2 {
+        font-size: 42px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>KAMATCHO</h1>
-        <div class="tagline">Sustainable Streetwear & Archive Pieces</div>
-    </header>
+  <nav>
+    <h1>SHOOP KAMATCHO</h1>
+    <ul>
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Archive</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
 
-    <nav>
-        <a href="#home">Shop</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
+  <section class="hero">
+    <h2>SHOOP KAMATCHO</h2>
+    <p>Curated luxury thrift. Rare pieces. Timeless energy.</p>
+    <button>ENTER STORE</button>
+  </section>
 
-    <section id="home">
-        <h2>Curated Collection</h2>
-        <div class="product-grid">
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1552062775-594edee62959?auto=format&fit=crop&w=500&q=80" alt="Vantage Tee">
-                <div class="product-info">
-                    <h3>Oversized Graphic Tee</h3>
-                    <p>$15.00</p>
-                    <button class="buy-btn">Inquire to Buy</button>
-                </div>
-            </div>
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" alt="Denim">
-                <div class="product-info">
-                    <h3>Vintage 501 Denim</h3>
-                    <p>$35.00</p>
-                    <button class="buy-btn">Inquire to Buy</button>
-                </div>
-            </div>
-            <div class="product">
-                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80" alt="Jacket">
-                <div class="product-info">
-                    <h3>Retro Bomber Jacket</h3>
-                    <p>$45.00</p>
-                    <button class="buy-btn">Inquire to Buy</button>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="products">
+    <h3>NEW DROPS</h3>
 
-    <section id="about" style="text-align: center; background: #151515;">
-        <h2>The Vision</h2>
-        <p style="max-width: 600px; margin: 0 auto; line-height: 2; color: var(--text-dim); font-size: 0.9rem; text-transform: none;">
-            We believe that clothing is art. Shoop Kamatcho was founded to rescue high-quality vintage pieces and put them back into the streets. Each item is hand-picked for its history and quality.
-        </p>
-    </section>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="">
+        <h4>Vintage Leather Jacket</h4>
+        <span>$120</span>
+      </div>
 
-    <footer>
-        <p>&copy; 2026 SHOOP KAMATCHO. ALL RIGHTS RESERVED.</p>
-        <p>Built by a 16yo with a vision.</p>
-    </footer>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" alt="">
+        <h4>Archive Denim Pants</h4>
+        <span>$75</span>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523381294911-8d3cead13475" alt="">
+        <h4>Classic Wool Coat</h4>
+        <span>$160</span>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" alt="">
+        <h4>Designer Hoodie</h4>
+        <span>$90</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Shoop Kamatcho — All Rights Reserved
+  </footer>
 
 </body>
-                                                            </html>
-                                                            
+</html>
